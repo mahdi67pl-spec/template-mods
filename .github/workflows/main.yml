@@ -7,10 +7,14 @@ on:
 jobs:
   build:
     name: Build ${{ matrix.platform }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        platform: [win, android64]
+        include:
+          - platform: win
+            os: windows-latest
+          - platform: android64
+            os: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -19,4 +23,4 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           platform: ${{ matrix.platform }}
-          path: ./default
+          working-directory: ./default
