@@ -6,21 +6,22 @@ on:
 
 jobs:
   build:
-    name: Build ${{ matrix.platform }}
+    name: Build ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - platform: win
+          - target: win
             os: windows-latest
-          - platform: android64
+          - target: android64
             os: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Geode
+      - name: Build Mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          platform: ${{ matrix.platform }}
-          working-directory: ./default
+          target: ${{ matrix.target }}
+          path: ./default
